@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6FAFD;
+    color: #0B2545;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.dashboard-theme {
+  --font-dash-display: "Fraunces", Georgia, serif;
+  --font-dash-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-dash-sans);
+  background-color: #F4F1DE;
+  color: #0B2545;
+}
+
+.dashboard-theme h1,
+.dashboard-theme h2,
+.dashboard-theme h3,
+.dashboard-theme h4,
+.dashboard-theme .font-display {
+  font-family: var(--font-dash-display);
+}
+
+@keyframes wave-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2.5%, 4px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wave-drift-slow {
+  0% {
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    transform: translate3d(2%, -5px, 0);
+  }
+  100% {
+    transform: translate3d(-2%, 0, 0);
+  }
+}
+
+@keyframes ripple-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0.08;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes home-water-pan {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes home-water-pan-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes home-water-swell {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scaleY(1.06);
+  }
+}
+
+@keyframes home-caustic-sway {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) rotate(-3deg) scaleX(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-46%, 10px, 0) rotate(3deg) scaleX(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes home-bubble-rise {
+  0% {
+    transform: translate3d(0, 24px, 0) scale(0.85);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-12px, -220px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes home-surface-glint {
+  0% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-25%, 2px, 0) scaleY(1.08);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0) scaleY(1);
+    opacity: 0.45;
+  }
+}
+
+.home-water-surface-filter {
+  filter: url(#home-surface-ripple);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 4%,
+    rgba(0, 0, 0, 0.9) 14%,
+    rgba(0, 0, 0, 1) 42%,
+    transparent 56%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 4%,
+    rgba(0, 0, 0, 0.9) 14%,
+    rgba(0, 0, 0, 1) 42%,
+    transparent 56%
+  );
+}
+
+.animate-wave {
+  animation: wave-drift 9s ease-in-out infinite;
+}
+
+.animate-wave-slow {
+  animation: wave-drift-slow 13s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple-ring 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-home-water-pan {
+  animation: home-water-pan 16s linear infinite;
+}
+
+.animate-home-water-pan-reverse {
+  animation: home-water-pan-reverse 22s linear infinite;
+}
+
+.animate-home-water-swell {
+  animation: home-water-swell 6.5s ease-in-out infinite;
+}
+
+.animate-home-surface-glint {
+  animation: home-surface-glint 10s linear infinite;
+}
+
+.animate-home-caustic {
+  animation: home-caustic-sway 12s ease-in-out infinite;
+}
+
+.animate-home-bubble {
+  animation: home-bubble-rise 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-water-surface-filter {
+    filter: none;
+  }
+  .animate-wave,
+  .animate-wave-slow,
+  .animate-ripple,
+  .animate-home-water-pan,
+  .animate-home-water-pan-reverse,
+  .animate-home-water-swell,
+  .animate-home-surface-glint,
+  .animate-home-caustic,
+  .animate-home-bubble {
+    animation: none;
+  }
+}

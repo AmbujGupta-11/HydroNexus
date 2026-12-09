@@ -1,0 +1,8 @@
+{
+  "name": "HydroNexus — GLA University Campus Water Conservation Portal",
+  "description": "Role-based campus water conservation portal for GLA University, Mathura. Learn practical water-saving actions, take quizzes, record pledges, report hostel leaks, and coordinate repairs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
